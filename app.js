@@ -3,7 +3,7 @@ const app = express();
 const port = 3000;
 const cors = require('cors')
 const db = require('./config/db')
-
+const cookieParser = require('cookie-parser')
 
 // Définitions des routers
 const userRouter = require("./routes/user")
@@ -11,10 +11,11 @@ const productRouter = require("./routes/product")
 
 // Convertit toutes les entrées depuis JSON
 app.use(express.json())
+app.use(cookieParser())
 
 // Les options des CORS : qui peut faire des requetes ? Quel type ?
 let corsOptions = {
-  origin: "*",
+  origin: "http://localhost:5173",
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
   allowedHeaders: ['Content-Type', 'Authorization']

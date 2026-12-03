@@ -7,7 +7,7 @@ const db = require('../config/db')
 const authJWT = require('../middlewares/jwt')
 
 // Route d'affichage de l'ensemble des produits (avec leur notes et leur commentaires associés)
-router.get("/all",  (req, res) => {
+router.get("/all", (req, res) => {
     let sql = `SELECT p.*, AVG(pr.rating) AS moyenne_note, ANY_VALUE(pr.comment) 
                 FROM products p LEFT JOIN product_ratings pr ON p.id_product = pr.id_product 
                 GROUP BY p.id_product`
@@ -26,7 +26,7 @@ router.get("/all",  (req, res) => {
 })
 
 // Route d'affichage des détails d'un produit via son id
-router.get("/:id", (req, res) => {
+router.get("/:id", authJWT, (req, res) => {
     // Je recup l'id du produit depuis les params de l'url
     let { id } = req.params
 

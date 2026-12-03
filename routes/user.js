@@ -6,7 +6,6 @@ var jwt = require('jsonwebtoken')
 require('dotenv').config()
 const authJWT = require('../middlewares/jwt')
 
-
 // Route du signup
 router.post('/signup', (req, res) => {
     let { username, email, password } = req.body
@@ -88,13 +87,13 @@ router.post('/login', (req, res) => {
                 } else if (results) {
 
                     // On crée l'access token -> le token court terme qui vient valider les actions du user
-                    const accessToken = jwt.sign(user , process.env.ACCESS_TOKEN_SECRET, { expiresIn: '120m'});
+                    const accessToken = jwt.sign(user , process.env.ACCESS_TOKEN_SECRET, { expiresIn: '1m'});
 
                     // On crée aussi le refresh token -> token long terme qui permet de renouveller les access token
                     const refreshToken = jwt.sign(user , process.env.REFRESH_TOKEN_SECRET, { expiresIn: '10d'});
 
                     // Le refresh token est envoyé dans un cookie en httpOnly -> On ne peut pas recup le token avec du JS depuis le front
-                    res.cookie('jwt', refreshToken, {
+                    res.cookie('refreshToken', refreshToken, {
                         httpOnly: true,
                         sameSite: 'None', 
                         secure: true,
@@ -123,7 +122,6 @@ router.post('/pirate', (req, res) => {
     console.log(body)
 })
 
-
 router.post('/cart', authJWT, (req, res) => {
 
 })
@@ -142,6 +140,25 @@ router.put('/profile', authJWT, (req, res) => {
             res.status(200).json({ "message" : "Informations modifiées avec succès !" })
         }
     })
+})
+
+// Route qui permet de récupérer un nouveau access token si le précédent est périmé 
+// On va venir vérifier dans unpremier temps qu'on récupère bien le refresh token (on pourra l'afficher en console si besoin)
+// Si c'est ok on procède à la suite à savoir regénérer un access token. Sinon on renvoit une erreur
+
+// ex de route en POST : "/refresh"
+router.post('/refresh', (req, res) => {
+    const { refreshToken } = req.cookies
+
+    console.log(req.cookies)
+
+    if (!refreshToken) {
+        console.log("Aucun refresh token reçu")
+        return res.status(401).json({ message: "Refresh token manquant" })
+    }
+
+    console.log("refresh token :", refreshToken)
+
 })
 
 module.exports = router
