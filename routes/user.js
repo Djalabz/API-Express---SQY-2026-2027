@@ -142,11 +142,9 @@ router.put('/profile', authJWT, (req, res) => {
     })
 })
 
-// Route qui permet de récupérer un nouveau access token si le précédent est périmé 
-// On va venir vérifier dans unpremier temps qu'on récupère bien le refresh token (on pourra l'afficher en console si besoin)
-// Si c'est ok on procède à la suite à savoir regénérer un access token. Sinon on renvoit une erreur
 
 // ex de route en POST : "/refresh"
+// A finir 
 router.post('/refresh', (req, res) => {
     const { refreshToken } = req.cookies
 
